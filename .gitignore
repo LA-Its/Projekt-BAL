@@ -1,1 +1,59 @@
+# Build- & Debug-Ordner
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+build/
+dist/
+out/
+
+# Cache-Dateien & -Ordner
+.cache/
 *.cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.npm/
+.eslintcache
+.parcel-cache/
+.next/
+.nuxt/
+
+# Temporäre Dateien & Backups
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+temp/
+tmp/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Betriebssystem-Dateien (Windows & macOS)
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Gängige IDE-Caches (VS Code, Visual Studio, JetBrains)
+.vs/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.suo
+*.user
