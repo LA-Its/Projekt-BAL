@@ -81,5 +81,17 @@ namespace MaxTemp
             }
             return output;
         }
+
+        private  (DateTime,float) getMaxFloatValue(Dictionary<DateTime, float> input)
+        {
+            (DateTime,float) maxValue = (new DateTime(1900),0f);
+            foreach(KeyValuePair<DateTime, float> pair in input)
+            {
+                if (pair.Value > maxValue.Item2)
+                {
+                    maxValue = (pair.Key, pair.Value);
+                }
+            }
+        } 
     }
 }
