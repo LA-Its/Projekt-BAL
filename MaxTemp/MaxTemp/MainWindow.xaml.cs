@@ -40,9 +40,7 @@ namespace MaxTemp
 
             //Anfangswert setzen, um sinnvoll vergleichen zu können.
 
-
             //In einer Schleife die Werte holen und auswerten. Den größten Wert "merken".
-
 
             //Datei wieder freigeben.
 
@@ -52,6 +50,36 @@ namespace MaxTemp
             MessageBox.Show("Gleich kachelt das Programm...");
             //kommentieren Sie die Exception aus.
             throw new Exception("peng");
+        }
+
+        private string getFilePath()
+        {
+            string dir = System.IO.Path.GetDirectoryName(
+                System.Reflection.Assembly.GetExecutingAssembly().Location);
+
+            string file = dir + @"\MaxTemp\temps.csv";
+            return file;
+
+        }
+
+        private Dictionary<string, Dictionary<DateTime, float>> getCSVData(string filePath)
+        {
+            Dictionary<string, Dictionary<DateTime, float>> output = new Dictionary<string, Dictionary<DateTime, float>>();
+            using (StreamReader reader = new StreamReader(filePath))
+            {
+                string line;
+                while ((line = reader.ReadLine()) != null)
+                {
+                    string[] values = line.Split(',');
+                    if (!output.ContainsKey(values[0]))
+                    {
+                        output.Add(values[0], new Dictionary<DateTime, float>());
+                    }
+
+                    output[values[0]].Add(DateTime.Parse(values[1]), float.Parse(values[2])) ;
+                }
+            }
+            return output;
         }
     }
 }
