@@ -1,0 +1,185 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:MaxTemp.Avalonia"
+        x:Class="MaxTemp.Avalonia.MainWindow"
+        Title="MaxTemp – Temperaturauswertung"
+        Width="1100"
+        Height="820"
+        MinWidth="760"
+        MinHeight="600"
+        CanResize="True"
+        WindowStartupLocation="CenterScreen"
+        Background="#F1F5F9">
+    <Window.Styles>
+        <Style Selector="Button.filter-apply">
+            <Setter Property="Background" Value="#2563EB" />
+            <Setter Property="BorderBrush" Value="#1D4ED8" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="4">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          Padding="{TemplateBinding Padding}"
+                                          HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="Button.filter-apply:pointerover">
+            <Setter Property="Background" Value="#1D4ED8" />
+            <Setter Property="BorderBrush" Value="#1E40AF" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style Selector="Button.filter-apply:pressed">
+            <Setter Property="Background" Value="#1E40AF" />
+            <Setter Property="BorderBrush" Value="#1E3A8A" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style Selector="Button.filter-reset">
+            <Setter Property="Background" Value="#E2E8F0" />
+            <Setter Property="BorderBrush" Value="#94A3B8" />
+            <Setter Property="Foreground" Value="#0F172A" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="4">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          Padding="{TemplateBinding Padding}"
+                                          HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="Button.filter-reset:pointerover">
+            <Setter Property="Background" Value="#CBD5E1" />
+            <Setter Property="BorderBrush" Value="#64748B" />
+            <Setter Property="Foreground" Value="#0F172A" />
+        </Style>
+        <Style Selector="Button.filter-reset:pressed">
+            <Setter Property="Background" Value="#94A3B8" />
+            <Setter Property="BorderBrush" Value="#475569" />
+            <Setter Property="Foreground" Value="#0F172A" />
+        </Style>
+        <Style Selector="DatePicker:pointerover /template/ Button#PART_FlyoutButton">
+            <Setter Property="Background" Value="#F8FAFC" />
+            <Setter Property="BorderBrush" Value="#475569" />
+            <Setter Property="Foreground" Value="#0F172A" />
+        </Style>
+        <Style Selector="DatePicker:pointerover /template/ Button#PART_FlyoutButton /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#F8FAFC" />
+            <Setter Property="BorderBrush" Value="#475569" />
+            <Setter Property="Foreground" Value="#0F172A" />
+        </Style>
+        <Style Selector="DatePicker /template/ Button#PART_FlyoutButton:pressed">
+            <Setter Property="Background" Value="#E2E8F0" />
+            <Setter Property="BorderBrush" Value="#334155" />
+            <Setter Property="Foreground" Value="#0F172A" />
+        </Style>
+        <Style Selector="DatePicker /template/ Button#PART_FlyoutButton:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#E2E8F0" />
+            <Setter Property="BorderBrush" Value="#334155" />
+            <Setter Property="Foreground" Value="#0F172A" />
+        </Style>
+    </Window.Styles>
+    <Grid Margin="28"
+          RowDefinitions="Auto,*">
+        <StackPanel Grid.Row="0">
+            <TextBlock Text="MaxTemp"
+                       FontSize="32"
+                       FontWeight="Bold"
+                       Foreground="#0F172A" />
+            <TextBlock Text="Temperaturüberwachung des Serverraums"
+                       FontSize="16"
+                       Foreground="#64748B"
+                       Margin="0,5,0,16" />
+            <TextBlock Text="Messwerte aus temps.csv · Sensor auswählen, um die Kurve ein- oder auszublenden"
+                       FontSize="14"
+                       Foreground="#334155"
+                       Margin="0,0,0,10" />
+            <WrapPanel x:Name="sensorToggles"
+                       Margin="0,0,0,18" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Spacing="18">
+                <Border Background="White"
+                        CornerRadius="10"
+                        BorderBrush="#CBD5E1"
+                        BorderThickness="1"
+                        Padding="18">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="Temperaturverlauf"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Foreground="#0F172A" />
+                        <WrapPanel>
+                            <StackPanel Margin="0,0,12,8" Spacing="4">
+                                <TextBlock Text="Von" Foreground="#475569" />
+                                <DatePicker x:Name="startDatePicker"
+                                            Width="170"
+                                            Background="White"
+                                            BorderBrush="#94A3B8"
+                                            Foreground="#0F172A" />
+                                <TextBlock x:Name="startDateText"
+                                           FontSize="12"
+                                           Foreground="#334155" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,12,8" Spacing="4">
+                                <TextBlock Text="Bis (einschließlich)" Foreground="#475569" />
+                                <DatePicker x:Name="endDatePicker"
+                                            Width="170"
+                                            Background="White"
+                                            BorderBrush="#94A3B8"
+                                            Foreground="#0F172A" />
+                                <TextBlock x:Name="endDateText"
+                                           FontSize="12"
+                                           Foreground="#334155" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal"
+                                        VerticalAlignment="Bottom"
+                                        Margin="0,0,0,8"
+                                        Spacing="8">
+                                <Button Classes="filter-apply"
+                                        Content="Anwenden"
+                                        Click="ApplyTimeFilter_Click"
+                                        Padding="14,8" />
+                                <Button Classes="filter-reset"
+                                        Content="Zurücksetzen"
+                                        Click="ResetTimeFilter_Click"
+                                        Padding="14,8" />
+                            </StackPanel>
+                        </WrapPanel>
+                        <TextBlock x:Name="timeFilterStatus"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   Foreground="#334155"
+                                   Margin="0,2,0,4"
+                                   TextWrapping="Wrap" />
+                        <local:TemperatureChart x:Name="temperatureChart"
+                                                Height="320"
+                                                HorizontalAlignment="Stretch" />
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Sensorstatistik"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               Foreground="#0F172A" />
+                    <WrapPanel x:Name="statisticsPanels" />
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

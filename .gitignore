@@ -1,6 +1,8 @@
 # Build- & Debug-Ordner
 [Dd]ebug/
 [Rr]elease/
+**/bin/
+**/obj/
 x64/
 x86/
 build/
@@ -49,6 +51,7 @@ Desktop.ini
 
 # Gängige IDE-Caches (VS Code, Visual Studio, JetBrains)
 .vs/
+*.sln.docstates
 .vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json
@@ -57,6 +60,3 @@ Desktop.ini
 .idea/
 *.suo
 *.user
-
-# zum starten: "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\MSBuild.exe" -t:Rebuild
-# >> .\bin\Debug\MaxTemp.exe

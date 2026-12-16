@@ -7,21 +7,19 @@
             "type": "process",
             "args": [
                 "build",
-                "${workspaceFolder}/MaxTemp.sln",
-                "/property:GenerateFullPaths=true",
-                "/consoleloggerparameters:NoSummary;ForceNoAlign"
+                "${workspaceFolder}/MaxTemp.sln"
             ],
-            "problemMatcher": "$msCompile"
+            "problemMatcher": "$msCompile",
+            "group": "build"
         },
         {
-            "label": "publish",
+            "label": "run",
             "command": "dotnet",
             "type": "process",
             "args": [
-                "publish",
-                "${workspaceFolder}/MaxTemp.sln",
-                "/property:GenerateFullPaths=true",
-                "/consoleloggerparameters:NoSummary;ForceNoAlign"
+                "run",
+                "--project",
+                "${workspaceFolder}/MaxTemp.Avalonia/MaxTemp.Avalonia.csproj"
             ],
             "problemMatcher": "$msCompile"
         },
@@ -31,9 +29,9 @@
             "type": "process",
             "args": [
                 "watch",
-                "run",
                 "--project",
-                "${workspaceFolder}/MaxTemp.sln"
+                "${workspaceFolder}/MaxTemp.Avalonia/MaxTemp.Avalonia.csproj",
+                "run"
             ],
             "problemMatcher": "$msCompile"
         }
