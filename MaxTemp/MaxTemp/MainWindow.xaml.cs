@@ -14,6 +14,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Windows.Controls.Primitives;
 
 namespace MaxTemp
 {
@@ -34,22 +35,32 @@ namespace MaxTemp
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        private void BtnAuswerten_Click(object sender, RoutedEventArgs e)
+        private void SensorToggle_Click(object sender, RoutedEventArgs e)
         {
-            //Zugriff auf Datei erstellen.
+            ToggleButton toggle = sender as ToggleButton;
+            if (toggle != null && toggle.Tag != null)
+            {
+                Visibility sichtbarkeit = (toggle.IsChecked == true) 
+                    ? Visibility.Visible 
+                    : Visibility.Collapsed;
 
-            //Anfangswert setzen, um sinnvoll vergleichen zu können.
+                switch (toggle.Tag.ToString())
+                {
+                    case "1":
+                        lineSensor1.Visibility = sichtbarkeit;
+                        break;
+                    case "2":
+                        lineSensor2.Visibility = sichtbarkeit;
+                        break;
+                    case "3":
+                        lineSensor3.Visibility = sichtbarkeit;
+                        break;
+                    case "4":
+                        lineSensor4.Visibility = sichtbarkeit;
+                        break;
+                }
+            }
+        }
 
-            //In einer Schleife die Werte holen und auswerten. Den größten Wert "merken".
-
-            //Datei wieder freigeben.
-
-
-            //Höchstwert auf Oberfläche ausgeben.
-
-            MessageBox.Show("Gleich kachelt das Programm...");
-            //kommentieren Sie die Exception aus.
-            throw new Exception("peng");
-        } 
     }
 }

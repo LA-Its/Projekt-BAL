@@ -2,8 +2,8 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="MaxTemp – Temperaturauswertung"
-        Height="450" Width="800"
-        ResizeMode="NoResize"
+        Height="620" Width="900"
+        ResizeMode="CanResize"
         WindowStartupLocation="CenterScreen"
         Background="#F1F5F9">
 
@@ -15,62 +15,108 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
+        <!-- Header -->
         <StackPanel Grid.Row="0">
-            <TextBlock Text="MaxTemp"
-                       FontSize="32"
-                       FontWeight="Bold"
-                       Foreground="#0F172A"/>
-
-            <TextBlock Text="Temperaturüberwachung des Serverraums"
-                       FontSize="16"
-                       Foreground="#64748B"
-                       Margin="0,5,0,20"/>
+            <TextBlock Text="MaxTemp" FontSize="32" FontWeight="Bold" Foreground="#0F172A"/>
+            <TextBlock Text="Temperaturüberwachung des Serverraums" FontSize="16" Foreground="#64748B" Margin="0,5,0,15"/>
         </StackPanel>
 
-        <Label Grid.Row="1"
-               Name="lblAufforderung"
-               Content="Klicken Sie auf Auswerten, um die Temperaturdaten zu analysieren."
-               FontSize="14"
-               Padding="0,0,0,15"/>
+        <!-- Steuerleiste: Hinweis & Sensor-Toggles -->
+        <Grid Grid.Row="1" Margin="0,0,0,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
 
-        <Border Grid.Row="2"
-                Background="White"
-                CornerRadius="10"
-                BorderBrush="#CBD5E1"
-                BorderThickness="1"
-                Padding="25">
+            <Label Grid.Column="0" 
+                   Name="lblAufforderung" 
+                   Content="Wählen Sie Sensoren aus oder ziehen Sie an den Rändern des Graphen." 
+                   FontSize="14" 
+                   VerticalAlignment="Center"
+                   Padding="0"/>
 
-            <StackPanel VerticalAlignment="Center">
-
-                <TextBlock Text="Ergebnis der Temperaturauswertung"
-                           FontSize="18"
-                           FontWeight="SemiBold"
-                           HorizontalAlignment="Center"
-                           Foreground="#334155"/>
-
-                <Label Name="lblAusgabe"
-                       Content="Noch keine Auswertung durchgeführt"
-                       FontSize="22"
-                       FontWeight="Bold"
-                       Foreground="#0F172A"
-                       HorizontalAlignment="Center"
-                       Margin="0,20,0,0"/>
-
+            <!-- 4 Sensor Toggles -->
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <ToggleButton Name="tglSensor1" Tag="1" Click="SensorToggle_Click" Content="Sensor 1" IsChecked="True" Margin="0,0,8,0" Padding="12,6" Background="#DBEAFE" BorderBrush="#2563EB" Foreground="#1E40AF" FontWeight="SemiBold" Cursor="Hand"/>
+                <ToggleButton Name="tglSensor2" Tag="2" Click="SensorToggle_Click" Content="Sensor 2" IsChecked="True" Margin="0,0,8,0" Padding="12,6" Background="#DCFCE7" BorderBrush="#16A34A" Foreground="#166534" FontWeight="SemiBold" Cursor="Hand"/>
+                <ToggleButton Name="tglSensor3" Tag="3" Click="SensorToggle_Click" Content="Sensor 3" IsChecked="False" Margin="0,0,8,0" Padding="12,6" Background="#FEF3C7" BorderBrush="#D97706" Foreground="#92400E" FontWeight="SemiBold" Cursor="Hand"/>
+                <ToggleButton Name="tglSensor4" Tag="4" Click="SensorToggle_Click" Content="Sensor 4" IsChecked="False" Padding="12,6" Background="#FEE2E2" BorderBrush="#DC2626" Foreground="#991B1B" FontWeight="SemiBold" Cursor="Hand"/>
             </StackPanel>
-        </Border>
+        </Grid>
 
-        <Button Grid.Row="3"
-                Name="btnAuswerten"
-                Click="BtnAuswerten_Click"
-                Content="Temperaturen auswerten"
-                Height="45"
-                Margin="0,20,0,0"
-                Background="#2563EB"
-                Foreground="White"
-                FontSize="16"
-                FontWeight="SemiBold"
-                BorderThickness="0"
-                Cursor="Hand"/>
+        <!-- Hauptbereich: Ergebnis + Interaktiver Graph -->
+        <Border Grid.Row="2" Background="White" CornerRadius="10" BorderBrush="#CBD5E1" BorderThickness="1" Padding="20">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Interaktiver Graph-Container (skalierbar über Ränder) -->
+                <Grid Grid.Row="1" Name="graphContainer" Width="760" Height="260" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <!-- Hintergrund & Rahmen des Graphen -->
+                    <Border Grid.Column="0" BorderBrush="#94A3B8" BorderThickness="1" Background="#F8FAFC" CornerRadius="4">
+                        <Canvas Name="graphCanvas" ClipToBounds="True">
+                            
+                            <!-- Dummy-Gitterlinien (Horizontal) -->
+                            <Line X1="0" Y1="50" X2="1200" Y2="50" Stroke="#E2E8F0" StrokeThickness="1" StrokeDashArray="4 2"/>
+                            <Line X1="0" Y1="130" X2="1200" Y2="130" Stroke="#E2E8F0" StrokeThickness="1" StrokeDashArray="4 2"/>
+                            <Line X1="0" Y1="210" X2="1200" Y2="210" Stroke="#E2E8F0" StrokeThickness="1" StrokeDashArray="4 2"/>
+
+                            <!-- Dummy-Kurve Sensor 1 (Blau) -->
+                            <Polyline Name="lineSensor1" 
+                                      Points="20,180 120,140 220,155 320,90 420,110 520,70 620,95 720,60" 
+                                      Stroke="#2563EB" StrokeThickness="2.5" StrokeLineJoin="Round"/>
+
+                            <!-- Dummy-Kurve Sensor 2 (Grün) -->
+                            <Polyline Name="lineSensor2" 
+                                      Points="20,200 120,190 220,170 320,175 420,140 520,150 620,120 720,130" 
+                                      Stroke="#16A34A" StrokeThickness="2.5" StrokeLineJoin="Round"/>
+
+                            <!-- Dummy-Kurve Sensor 3 (Gelb/Orange - initial ausgeblendet) -->
+                            <Polyline Name="lineSensor3" 
+                                      Visibility="Collapsed"
+                                      Points="20,110 120,120 220,80 320,100 420,65 520,85 620,50 720,75" 
+                                      Stroke="#D97706" StrokeThickness="2.5" StrokeLineJoin="Round"/>
+
+                            <!-- Dummy-Kurve Sensor 4 (Rot - initial ausgeblendet) -->
+                            <Polyline Name="lineSensor4" 
+                                      Visibility="Collapsed"
+                                      Points="20,230 120,210 220,220 320,195 420,205 520,180 620,190 720,165" 
+                                      Stroke="#DC2626" StrokeThickness="2.5" StrokeLineJoin="Round"/>
+                        </Canvas>
+                    </Border>
+
+                    <!-- Rechte Temperatur-Skala (passend zu den Y-Positionen 50, 130, 210) -->
+                    <Canvas Grid.Column="1" Width="45" Margin="8,0,0,0">
+                        <TextBlock Name="lblTempHigh" Text="30 °C" Canvas.Top="42" FontSize="12" FontWeight="SemiBold" Foreground="#64748B"/>
+                        <TextBlock Name="lblTempMid" Text="25 °C" Canvas.Top="122" FontSize="12" FontWeight="SemiBold" Foreground="#64748B"/>
+                        <TextBlock Name="lblTempLow" Text="20 °C" Canvas.Top="202" FontSize="12" FontWeight="SemiBold" Foreground="#64748B"/>
+                    </Canvas>
+
+                    <!-- Interaktive Anfasser (Thumbs) an den Rändern zum Vergrößern/Verkleinern -->
+                    <Thumb Name="thumbLeft" Grid.ColumnSpan="2" Width="8" HorizontalAlignment="Left" Cursor="SizeWE" Opacity="0.01"/>
+                    <Thumb Name="thumbRight" Grid.ColumnSpan="2" Width="8" HorizontalAlignment="Right" Cursor="SizeWE" Opacity="0.01"/>
+                    <Thumb Name="thumbTop" Grid.ColumnSpan="2" Height="8" VerticalAlignment="Top" Cursor="SizeNS" Opacity="0.01"/>
+                    <Thumb Name="thumbBottom" Grid.ColumnSpan="2" Height="8" VerticalAlignment="Bottom" Cursor="SizeNS" Opacity="0.01"/>
+                    
+                    <!-- Sichtbarer Anfasser unten rechts als visueller Hinweis -->
+                    <Thumb Name="thumbBottomRight" Grid.ColumnSpan="2" Width="14" Height="14" HorizontalAlignment="Right" VerticalAlignment="Bottom" Cursor="SizeNWSE" Margin="0,0,2,2">
+                        <Thumb.Template>
+                            <ControlTemplate TargetType="Thumb">
+                                <Border Background="#94A3B8" CornerRadius="2" Opacity="0.6"/>
+                            </ControlTemplate>
+                        </Thumb.Template>
+                    </Thumb>
+
+                </Grid>
+            </Grid>
+        </Border>
 
     </Grid>
 </Window>
