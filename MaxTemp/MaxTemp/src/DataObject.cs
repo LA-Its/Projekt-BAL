@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace MaxTemp.src
+namespace MaxTemp
 {
     internal class DataObject
     {
@@ -20,7 +20,7 @@ namespace MaxTemp.src
             string dir = System.IO.Path.GetDirectoryName(
                 System.Reflection.Assembly.GetExecutingAssembly().Location);
 
-            string file = dir + @"\MaxTemp\temps.csv";
+            string file = dir + @"\temps.csv";
             return file;
 
         }
@@ -45,7 +45,7 @@ namespace MaxTemp.src
             return output;
         }
 
-        private (DateTime, float) getMaxValue(Dictionary<DateTime, float> input)
+        public (DateTime, float) getMaxValue(Dictionary<DateTime, float> input)
         {
             (DateTime, float) maxValue = (new DateTime(1900), 0f);
             foreach (KeyValuePair<DateTime, float> pair in input)
